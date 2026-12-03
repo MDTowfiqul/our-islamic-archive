@@ -6,6 +6,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ site.title }} — {{ site.tagline }}</title>
+<meta name="description" content="ইসলামিক রিসোর্স সংগ্রহশালা — লেকচার, সিরিজ, কোর্স, বই, পিডিএফ, অডিও, ভিডিও — সব এক জায়গায়।">
+<meta property="og:title" content="Our Islamic Archive — ইসলামিক রিসোর্স সংগ্রহশালা">
+<meta property="og:description" content="ইসলামিক রিসোর্স সংগ্রহশালা — লেকচার, সিরিজ, কোর্স, বই, পিডিএফ, অডিও, ভিডিও — সব এক জায়গায়।">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mdtowfiqul.github.io/our-islamic-archive/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -21,6 +26,10 @@ body{font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 a,button,input{font-family:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--emerald);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;z-index:100;font-weight:600;text-decoration:none}
+.skip-link:focus{left:0}
+#grid:focus{outline:none}
+.count{color:var(--muted);font-size:.9rem}
 header.top{position:sticky;top:0;z-index:50;background:var(--emerald);color:#fff}
 .top-in{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;max-width:1080px;margin:0 auto}
 .brand{font-family:'Noto Serif Bengali',serif;font-weight:600;font-size:1.25rem;color:#fff;text-decoration:none}
@@ -84,9 +93,6 @@ footer a{color:var(--emerald)}
 .ua-icon:empty{display:none}
 .ua-icon svg{width:100%;height:100%;display:block}
 .chip,.btn,.theme-btn,.search button{transition:background-color 150ms cubic-bezier(.22,1,.36,1),border-color 150ms cubic-bezier(.22,1,.36,1),color 150ms cubic-bezier(.22,1,.36,1)}
-@media (min-width:800px){
-  .card:first-child{grid-column:span 2}
-}
 @media (max-width:799px){
   .hero-in{flex-direction:column;align-items:stretch}
   .hero-scene{flex:0 0 auto;max-width:420px;width:100%;margin:0 auto}
@@ -94,9 +100,10 @@ footer a{color:var(--emerald)}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#grid">কার্ডে যান</a>
 <header class="top"><div class="top-in">
   <a class="brand" href="{{ site.baseurl }}/"><span>Our</span> Islamic Archive</a>
-  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()"><span class="ua-icon icon-moon" data-icon="moon" data-tone="light" aria-hidden="true"></span><span class="ua-icon icon-sun" data-icon="sun" data-tone="light" aria-hidden="true"></span><span id="themeLabel">রাত</span></button>
+  <button class="theme-btn" id="themeBtn" aria-label="থিম বদলান" onclick="toggleTheme()"><span class="ua-icon icon-moon" data-icon="moon" data-tone="light" aria-hidden="true"></span><span class="ua-icon icon-sun" data-icon="sun" data-tone="light" aria-hidden="true"></span><span id="themeLabel">রাত</span></button>
 </div></header>
 
 <section class="hero"><div class="hero-in">
@@ -104,10 +111,10 @@ footer a{color:var(--emerald)}
     <h1>ইসলামিক রিসোর্স সংগ্রহশালা</h1>
     <p class="hero-en">Our Islamic Archive</p>
     <p>{{ site.tagline }}</p>
-    <div class="search">
-      <input id="q" type="search" placeholder="খুঁজুন" oninput="applyFilter()">
-      <button onclick="applyFilter()">খুঁজুন</button>
-    </div>
+    <form class="search" role="search" onsubmit="event.preventDefault();applyFilter();">
+      <input id="q" type="search" placeholder="খুঁজুন" aria-label="খুঁজুন" oninput="applyFilter()">
+      <button type="submit">খুঁজুন</button>
+    </form>
   </div>
   <div class="hero-scene" aria-hidden="true">
     <svg viewBox="0 0 440 280" role="presentation">
@@ -149,30 +156,32 @@ footer a{color:var(--emerald)}
 
 <div class="wrap">
   <div class="chips" id="chips">
-    <button class="chip on" data-cat="all" onclick="setCat('all',this)"><svg class="mark" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1.5h8V13l-4-3.2L2 13V1.5z" fill="#f0d878"/></svg>সবগুলো</button>
+    <button class="chip on" data-cat="all" aria-pressed="true" onclick="setCat('all',this)"><svg class="mark" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1.5h8V13l-4-3.2L2 13V1.5z" fill="#f0d878"/></svg>সবগুলো</button>
     {% assign cats = site.data.resources | map: 'category' | uniq %}
     {% for c in cats %}
-    <button class="chip" data-cat="{{ c }}" onclick="setCat('{{ c }}',this)"><svg class="mark" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1.5h8V13l-4-3.2L2 13V1.5z" fill="#f0d878"/></svg>{{ c }}</button>
+    <button class="chip" data-cat="{{ c }}" aria-pressed="false" onclick="setCat('{{ c }}',this)"><svg class="mark" width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1.5h8V13l-4-3.2L2 13V1.5z" fill="#f0d878"/></svg>{{ c }}</button>
     {% endfor %}
   </div>
 
-  <div class="grid" id="grid">
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <div class="grid" id="grid" tabindex="-1">
     {% for r in site.data.resources %}
-    <div class="card" data-cat="{{ r.category }}" data-text="{{ r.title }} {{ r.title_en }} {{ r.description }} {{ r.type }}">
+    <div class="card" data-cat="{{ r.category }}" data-text="{{ r.category }} {{ r.title }} {{ r.title_en }} {{ r.description }} {{ r.type }}">
       <span class="badge">{{ r.category }}</span>
       <h3>{{ r.title }}</h3>
-      {% if r.title_en %}<p class="title-en">{{ r.title_en }}</p>{% endif %}
+      {% if r.title_en %}<p class="title-en" lang="en">{{ r.title_en }}</p>{% endif %}
       <p class="type">{{ r.type }}</p>
       <p class="desc">{{ r.description }}</p>
       <div class="btns">
         {% if r.telegram_link and r.telegram_link != "" %}
-        <a class="btn" href="{{ r.telegram_link }}" target="_blank" rel="noopener"><span class="ua-icon" data-icon="send" data-tone="light" aria-hidden="true"></span>Telegram</a>
+        <a class="btn" href="{{ r.telegram_link }}" target="_blank" rel="noopener"><span class="ua-icon" data-icon="send" data-tone="light" aria-hidden="true"></span>Telegram <span aria-hidden="true">↗</span></a>
         {% endif %}
         {% if r.fb_link and r.fb_link != "" %}
-        <a class="btn" href="{{ r.fb_link }}" target="_blank" rel="noopener"><span class="ua-icon" data-icon="facebook" data-tone="light" aria-hidden="true"></span>Facebook</a>
+        <a class="btn" href="{{ r.fb_link }}" target="_blank" rel="noopener"><span class="ua-icon" data-icon="facebook" data-tone="light" aria-hidden="true"></span>Facebook <span aria-hidden="true">↗</span></a>
         {% endif %}
         {% if r.web_link and r.web_link != "" %}
-        <a class="btn" href="{{ r.web_link }}" target="_blank" rel="noopener"><span class="ua-icon" data-icon="link" data-tone="light" aria-hidden="true"></span>লিংক</a>
+        <a class="btn" href="{{ r.web_link }}" target="_blank" rel="noopener"><span class="ua-icon" data-icon="link" data-tone="light" aria-hidden="true"></span>লিংক <span aria-hidden="true">↗</span></a>
         {% endif %}
       </div>
     </div>
@@ -184,20 +193,20 @@ footer a{color:var(--emerald)}
     <h2>কমিউনিটিতে <span>যুক্ত হোন</span></h2>
     <p>নতুন রিসোর্স সবার আগে পেতে আমাদের ফেসবুক গ্রুপ ও টেলিগ্রাম চ্যানেলে যোগ দিন।</p>
     <div class="row">
-      <a class="btn" href="https://facebook.com/groups/963422407394224/" target="_blank" rel="noopener"><span class="ua-icon" data-icon="facebook" data-tone="light" aria-hidden="true"></span>Facebook Group</a>
-      <a class="btn" href="https://t.me/islamic_resource_library" target="_blank" rel="noopener"><span class="ua-icon" data-icon="send" data-tone="light" aria-hidden="true"></span>Telegram Channel</a>
+      <a class="btn" href="https://facebook.com/groups/963422407394224/" target="_blank" rel="noopener"><span class="ua-icon" data-icon="facebook" data-tone="light" aria-hidden="true"></span>Facebook Group <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://t.me/islamic_resource_library" target="_blank" rel="noopener"><span class="ua-icon" data-icon="send" data-tone="light" aria-hidden="true"></span>Telegram Channel <span aria-hidden="true">↗</span></a>
     </div>
     <div class="row">
-      <a class="btn" href="https://www.facebook.com/FBOurFamily" target="_blank" rel="noopener"><span class="ua-icon" data-icon="facebook" data-tone="light" aria-hidden="true"></span>Our Family Page</a>
-      <a class="btn" href="https://t.me/ourfamilybd" target="_blank" rel="noopener"><span class="ua-icon" data-icon="send" data-tone="light" aria-hidden="true"></span>Our Family Channel</a>
-      <a class="btn" href="https://t.me/Our_Family_bd" target="_blank" rel="noopener"><span class="ua-icon" data-icon="message-circle" data-tone="light" aria-hidden="true"></span>Our Family Group</a>
-      <a class="btn" href="https://t.me/OurfamilyBDBot" target="_blank" rel="noopener"><span class="ua-icon" data-icon="send" data-tone="light" aria-hidden="true"></span>Our Family Bot</a>
+      <a class="btn" href="https://www.facebook.com/FBOurFamily" target="_blank" rel="noopener"><span class="ua-icon" data-icon="facebook" data-tone="light" aria-hidden="true"></span>Our Family Page <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://t.me/ourfamilybd" target="_blank" rel="noopener"><span class="ua-icon" data-icon="send" data-tone="light" aria-hidden="true"></span>Our Family Channel <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://t.me/Our_Family_bd" target="_blank" rel="noopener"><span class="ua-icon" data-icon="message-circle" data-tone="light" aria-hidden="true"></span>Our Family Group <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="https://t.me/OurfamilyBDBot" target="_blank" rel="noopener"><span class="ua-icon" data-icon="send" data-tone="light" aria-hidden="true"></span>Our Family Bot <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
   <div class="submit-sec">
-    <a class="btn" href="https://t.me/islamic_resource_library" target="_blank" rel="noopener"><span class="ua-icon" data-icon="plus-circle" data-tone="dark" aria-hidden="true"></span>রিসোর্স জমা দিন</a>
-    <p class="submit-note">টেলিগ্রাম গ্রুপে আপনার রিসোর্স পাঠান — যাচাই করে সাইটে যোগ করা হবে।</p>
+    <a class="btn" href="https://t.me/islamic_resource_library" target="_blank" rel="noopener"><span class="ua-icon" data-icon="plus-circle" data-tone="dark" aria-hidden="true"></span>রিসোর্স জমা দিন <span aria-hidden="true">↗</span></a>
+    <p class="submit-note">টেলিগ্রাম চ্যানেলে যোগ দিন — নতুন রিসোর্সের খবর সেখানে পাবেন। রিসোর্স জমা দিতে চাইলে ফেসবুক গ্রুপে পোস্ট করুন, যাচাই করে সাইটে যোগ করা হবে।</p>
   </div>
 </div>
 
@@ -210,8 +219,32 @@ footer a{color:var(--emerald)}
 <script src="assets/js/lottie_light.min.js"></script>
 <script>
 let activeCat='all';
-function setCat(c,el){activeCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');applyFilter();}
-function applyFilter(){
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[+d];});}
+function syncChips(){
+  document.querySelectorAll('.chip').forEach(function(x){
+    const on=x.dataset.cat===activeCat;
+    x.classList.toggle('on',on);
+    x.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+function syncUrl(push){
+  const q=(document.getElementById('q').value||'').trim();
+  const p=new URLSearchParams();
+  if(q) p.set('q',q);
+  if(activeCat&&activeCat!=='all') p.set('cat',activeCat);
+  const s=p.toString();
+  const u=s?('?'+s):location.pathname;
+  if(push){history.pushState(null,'',u);}else{history.replaceState(null,'',u);}
+}
+function readStateFromUrl(){
+  const p=new URLSearchParams(location.search);
+  document.getElementById('q').value=p.get('q')||'';
+  const c=p.get('cat')||'all';
+  activeCat=document.querySelector('.chip[data-cat="'+c+'"]')?c:'all';
+  syncChips();
+}
+function setCat(c,el){activeCat=c;syncChips();applyFilter(true);}
+function applyFilter(push){
   const q=(document.getElementById('q').value||'').trim();
   let n=0;
   document.querySelectorAll('.card').forEach(card=>{
@@ -219,15 +252,24 @@ function applyFilter(){
     const okQ=!q||card.dataset.text.toLowerCase().includes(q.toLowerCase());
     const show=okCat&&okQ; card.style.display=show?'':'none'; if(show)n++;
   });
+  document.getElementById('count').textContent=bn(n)+'টি রিসোর্স';
   document.getElementById('empty').style.display=n?'none':'block';
+  if(push!==false) syncUrl(push===true);
 }
+window.addEventListener('popstate',function(){readStateFromUrl();applyFilter(false);});
 function toggleTheme(){
   const h=document.documentElement, cur=h.getAttribute('data-theme')==='dark'?'light':'dark';
   h.setAttribute('data-theme',cur); localStorage.setItem('oia-theme',cur);
   document.getElementById('themeLabel').textContent=cur==='dark'?'দিন':'রাত';
   if(window.__uaPlay){document.querySelectorAll('#themeBtn .ua-icon').forEach(function(el){window.__uaPlay(el);});}
 }
-(function(){const t=localStorage.getItem('oia-theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeLabel').textContent='দিন';}})();
+(function(){
+  const t=localStorage.getItem('oia-theme');
+  const dark=t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if(dark){document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeLabel').textContent='দিন';}
+})();
+readStateFromUrl();
+applyFilter(false);
 /* Animated icons: useAnimations (MIT, useanimations.com), played with lottie-web.
    Icons are decorative — every button keeps its text label, so if the player
    or an icon file fails to load, the button still reads fine. */
